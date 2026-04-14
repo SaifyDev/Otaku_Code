@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Otaku Outburst"
+version = "1.0.0"
+id = "artifacts/otaku-outburst"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18383
+
+[services.development]
+run = "pnpm --filter @workspace/otaku-outburst run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/otaku-outburst", "run", "build" ]
+publicDir = "artifacts/otaku-outburst/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18383"
+BASE_PATH = "/"

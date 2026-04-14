@@ -15,6 +15,17 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
+- **Frontend**: React + Vite + Tailwind CSS + shadcn/ui
+
+## Artifacts
+
+### Otaku Outburst (/)
+- Anime-themed e-commerce homepage for "Otaku Outburst" t-shirt brand
+- Presentation-first app — no backend, all static content
+- Features: infinite scrolling ticker, split-screen hero with SVG chibi mascot, product grid with power level bars, quiz banner, Instagram fan feed, manga-panel footer
+- Colors: neon pink (#FF007F), electric purple (#B000FF), cyber cyan (#00FFCC) on midnight black (#0B0B1A)
+- AI-generated product images stored in `artifacts/otaku-outburst/public/images/`
+- Font: Space Mono
 
 ## Key Commands
 

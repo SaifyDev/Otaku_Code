@@ -1,0 +1,44 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "BXJkNIK5vcPFThUDfY0g-"
+uri = "file://artifacts/otaku-outburst/public/images/hero-shirt.png"
+type = "image"
+title = "Energy wave t-shirt product"
+
+[[generated]]
+id = "p2ymq8IHYQEX-sa38udTb"
+uri = "file://artifacts/otaku-outburst/public/images/fan-1.png"
+type = "image"
+title = "Anime streetwear fan 1"
+
+[[generated]]
+id = "MWIoodJ324KF_t7cMgru_"
+uri = "file://artifacts/otaku-outburst/public/images/fan-2.png"
+type = "image"
+title = "Anime streetwear fan 2"
+
+[[generated]]
+id = "OArDuTTOGDHmZIvi525UC"
+uri = "file://artifacts/otaku-outburst/public/images/fan-3.png"
+type = "image"
+title = "Anime streetwear fan 3"
+
+[[generated]]
+id = "nNV1SS4x3CmVLHY9H0g8w"
+uri = "file://artifacts/otaku-outburst/public/images/fan-4.png"
+type = "image"
+title = "Anime streetwear fan 4"
+
+[[generated]]
+id = "eSU3LdvcP4puhVe3xey8f"
+uri = "file://attached_assets/generated_images/generated_image_0.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "2KITRbTkPWulzqIZQ6c2u"
+uri = "file://attached_assets/generated_images/generated_image_1.png"
+type = "image"
+title = "generated_image"
