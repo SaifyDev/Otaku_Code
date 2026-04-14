@@ -1,5 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
+import { Layout } from "@/components/Layout";
+import { products } from "@/lib/products";
+import { useCart } from "@/context/CartContext";
 
 const base = import.meta.env.BASE_URL;
 
@@ -30,78 +33,15 @@ function AmbientSymbols() {
   );
 }
 
-const products = [
-  {
-    id: 1,
-    name: "Kamehame-Wave Tee",
-    price: "$34.99",
-    badge: "Best Seller",
-    badgeColor: "bg-yellow-400 text-black",
-    powerLevel: 9800,
-    powerColor: "from-yellow-400 to-primary",
-    img: `${base}images/hero-shirt.png`,
-  },
-  {
-    id: 2,
-    name: "Chibi Chaos Crew",
-    price: "$32.99",
-    badge: "Fan Fave",
-    badgeColor: "bg-accent text-white",
-    powerLevel: 7800,
-    powerColor: "from-accent to-secondary",
-    img: `${base}images/chibi-crew.png`,
-  },
-  {
-    id: 3,
-    name: "Villain Arc Hoodie",
-    price: "$49.99",
-    badge: "New Drop",
-    badgeColor: "bg-secondary text-white",
-    powerLevel: 9999,
-    powerColor: "from-secondary to-accent",
-    img: `${base}images/villain-hoodie.png`,
-  },
-];
+const featuredProducts = products.slice(0, 3);
 
 export default function Home() {
   const [email, setEmail] = useState("");
+  const { addItem } = useCart();
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden relative">
+    <Layout>
       <AmbientSymbols />
-
-      {/* Ticker */}
-      <div className="ticker-strip overflow-hidden whitespace-nowrap py-2 relative z-50">
-        <div className="inline-flex animate-scroll-ticker">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <span key={i} className="font-mono text-xs font-bold tracking-widest mx-10">
-              🔥 HOT NEW DROP &nbsp;·&nbsp; ⚡ POWER LEVEL OVER 9000 &nbsp;·&nbsp; 💖 CUTE BUT DEADLY &nbsp;·&nbsp;
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Nav */}
-      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <Link href="/">
-            <span className="font-display text-3xl neon-cyan glow-cyan cursor-pointer tracking-wide">
-              OTAKU OUTBURST
-            </span>
-          </Link>
-          <nav className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors">New Drops</Link>
-            <Link href="/" className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors">Best Sellers</Link>
-            <Link href="/" className="text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors">About</Link>
-          </nav>
-          <button
-            data-testid="button-join-guild"
-            className="px-5 py-2 rounded-full bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity animate-glow-pulse"
-          >
-            Join Guild
-          </button>
-        </div>
-      </header>
 
       {/* Hero */}
       <section className="max-w-6xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-2 gap-16 items-center relative z-10">
@@ -122,18 +62,22 @@ export default function Home() {
           </p>
 
           <div className="flex items-center gap-4">
-            <button
-              data-testid="button-summon-drop"
-              className="px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity animate-glow-pulse"
-            >
-              🌀 Summon the Drop
-            </button>
-            <button
-              data-testid="button-view-all"
-              className="px-8 py-3.5 rounded-full border border-border text-foreground font-bold text-sm hover:border-primary transition-colors"
-            >
-              View All →
-            </button>
+            <Link href="/shop">
+              <button
+                data-testid="button-summon-drop"
+                className="px-8 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity animate-glow-pulse"
+              >
+                🌀 Summon the Drop
+              </button>
+            </Link>
+            <Link href="/shop">
+              <button
+                data-testid="button-view-all"
+                className="px-8 py-3.5 rounded-full border border-border text-foreground font-bold text-sm hover:border-primary transition-colors"
+              >
+                View All →
+              </button>
+            </Link>
           </div>
 
           {/* Mini stats */}
@@ -164,7 +108,7 @@ export default function Home() {
 
           <div
             className="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden border border-border"
-            style={{ background: 'radial-gradient(circle at 60% 40%, rgba(0,255,204,0.12) 0%, rgba(176,0,255,0.08) 50%, transparent 75%)' }}
+            style={{ background: "radial-gradient(circle at 60% 40%, rgba(0,255,204,0.12) 0%, rgba(176,0,255,0.08) 50%, transparent 75%)" }}
           >
             <img
               src={`${base}images/hero-shirt.png`}
@@ -188,35 +132,48 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Products */}
+      {/* Featured Products */}
       <section className="max-w-6xl mx-auto px-6 py-20 relative z-10">
-        <div className="mb-10">
-          <p className="section-label mb-2">The Roster</p>
-          <h2 className="font-display text-6xl text-foreground">Choose Your Fighter</h2>
+        <div className="flex items-end justify-between mb-10">
+          <div>
+            <p className="section-label mb-2">The Roster</p>
+            <h2 className="font-display text-6xl text-foreground">Choose Your Fighter</h2>
+          </div>
+          <Link href="/shop" className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors hidden md:block">
+            View All →
+          </Link>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
-          {products.map((p) => (
+          {featuredProducts.map((p) => (
             <div key={p.id} className="product-card p-6 flex flex-col" data-testid={`card-product-${p.id}`}>
               {/* Badge */}
               <div className="flex justify-between items-start mb-4">
-                <span className={`badge ${p.badgeColor}`}>{p.badge}</span>
+                {p.badge ? (
+                  <span className={`badge ${p.badgeColor}`}>{p.badge}</span>
+                ) : (
+                  <span className="badge bg-muted text-muted-foreground">{p.category}</span>
+                )}
                 <span className="font-mono text-xs text-muted-foreground">PWR</span>
               </div>
 
               {/* Image */}
-              <div className="w-full aspect-square rounded-xl bg-muted/30 mb-5 flex items-center justify-center overflow-hidden">
-                <img
-                  src={p.img}
-                  alt={p.name}
-                  className="w-full h-full object-contain p-4 hover:scale-110 transition-transform duration-300"
-                  data-testid={`img-product-${p.id}`}
-                />
-              </div>
+              <Link href={`/product/${p.slug}`}>
+                <div className="w-full aspect-square rounded-xl bg-muted/30 mb-5 flex items-center justify-center overflow-hidden cursor-pointer">
+                  <img
+                    src={p.img}
+                    alt={p.name}
+                    className="w-full h-full object-contain p-4 hover:scale-110 transition-transform duration-300"
+                    data-testid={`img-product-${p.id}`}
+                  />
+                </div>
+              </Link>
 
               {/* Info */}
-              <h3 className="font-bold text-foreground text-lg mb-1">{p.name}</h3>
-              <p className="neon-cyan font-bold text-xl mb-4">{p.price}</p>
+              <Link href={`/product/${p.slug}`}>
+                <h3 className="font-bold text-foreground text-lg mb-1 hover:text-primary transition-colors cursor-pointer">{p.name}</h3>
+              </Link>
+              <p className="neon-cyan font-bold text-xl mb-4">${p.price.toFixed(2)}</p>
 
               {/* Power Level */}
               <div className="mb-5">
@@ -226,19 +183,27 @@ export default function Home() {
                 </div>
                 <div className="h-2 rounded-full bg-muted overflow-hidden">
                   <div
-                    className={`power-bar-fill bg-gradient-to-r ${p.powerColor}`}
+                    className={`h-full rounded-full bg-gradient-to-r ${p.powerGradient}`}
                     style={{ width: `${(p.powerLevel / 9999) * 100}%` }}
                   />
                 </div>
               </div>
 
-              {/* CTA */}
-              <button
-                data-testid={`button-equip-${p.id}`}
-                className="mt-auto w-full py-3 rounded-xl bg-muted hover:bg-primary hover:text-primary-foreground border border-border hover:border-primary font-semibold text-sm transition-all duration-200"
-              >
-                ⚡ Equip Now
-              </button>
+              {/* CTAs */}
+              <div className="mt-auto flex gap-2">
+                <Link href={`/product/${p.slug}`} className="flex-1">
+                  <button className="w-full py-3 rounded-xl border border-border hover:border-primary text-sm font-semibold transition-all hover:text-primary">
+                    View
+                  </button>
+                </Link>
+                <button
+                  data-testid={`button-quick-add-${p.id}`}
+                  onClick={() => addItem(p, p.sizes[2], 1)}
+                  className="flex-1 py-3 rounded-xl bg-muted hover:bg-primary hover:text-primary-foreground border border-border hover:border-primary font-semibold text-sm transition-all duration-200"
+                >
+                  ⚡ Quick Add
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -247,10 +212,10 @@ export default function Home() {
       {/* Quiz Banner */}
       <section
         className="relative overflow-hidden z-10 py-20"
-        style={{ background: 'linear-gradient(135deg, #B000FF15 0%, #FF007F20 50%, #00FFCC10 100%)' }}
+        style={{ background: "linear-gradient(135deg, #B000FF15 0%, #FF007F20 50%, #00FFCC10 100%)" }}
       >
         <div className="absolute inset-0 opacity-10" style={{
-          backgroundImage: 'repeating-linear-gradient(transparent, transparent 18px, rgba(255,255,255,0.4) 18px, rgba(255,255,255,0.4) 20px)',
+          backgroundImage: "repeating-linear-gradient(transparent, transparent 18px, rgba(255,255,255,0.4) 18px, rgba(255,255,255,0.4) 20px)",
         }} />
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
           <div className="flex items-center gap-6">
@@ -306,59 +271,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-card relative z-10">
-        <div className="max-w-6xl mx-auto px-6 py-14 grid md:grid-cols-3 gap-12">
-          {/* Brand */}
+      {/* Newsletter (standalone section before footer) */}
+      <section className="border-t border-border bg-card relative z-10">
+        <div className="max-w-6xl mx-auto px-6 py-14 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="font-display text-2xl neon-cyan glow-cyan mb-3">OTAKU OUTBURST</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Premium anime streetwear. Limited drops.<br />No filler arcs, just the good stuff.
-            </p>
+            <p className="section-label mb-1">Join the Guild</p>
+            <h3 className="font-display text-4xl text-foreground">Get drops before everyone else</h3>
           </div>
-
-          {/* Links */}
-          <div>
-            <p className="section-label mb-4">Shop</p>
-            <div className="flex flex-col gap-3">
-              {["New Drops", "Best Sellers", "Tees", "Hoodies", "FAQ", "Shipping"].map((l) => (
-                <Link key={l} href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">{l}</Link>
-              ))}
-            </div>
-          </div>
-
-          {/* Newsletter */}
-          <div>
-            <p className="section-label mb-2">Join the Guild</p>
-            <p className="text-sm text-muted-foreground mb-4">Get drop alerts before everyone else.</p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                className="flex-1 px-4 py-2.5 rounded-xl bg-muted border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary transition-colors"
-                data-testid="input-newsletter-email"
-              />
-              <button
-                data-testid="button-newsletter-submit"
-                className="px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
-              >
-                →
-              </button>
-            </div>
+          <div className="flex gap-2 w-full md:w-auto md:min-w-[360px]">
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="your@email.com"
+              className="flex-1 px-4 py-3 rounded-xl bg-muted border border-border text-sm focus:outline-none focus:border-primary transition-colors"
+              data-testid="input-newsletter-email"
+            />
+            <button
+              data-testid="button-newsletter-submit"
+              className="px-5 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:opacity-90 transition-opacity"
+            >
+              Subscribe →
+            </button>
           </div>
         </div>
-        <div className="border-t border-border">
-          <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-            <p className="text-xs text-muted-foreground">© 2025 Otaku Outburst. Powered by anime and caffeine.</p>
-            <div className="flex gap-6">
-              <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Privacy</Link>
-              <Link href="/" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Terms</Link>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+      </section>
+    </Layout>
   );
 }
