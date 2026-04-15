@@ -58,6 +58,30 @@ export async function initDb(): Promise<void> {
       updated_at TIMESTAMPTZ DEFAULT NOW(),
       UNIQUE(product_id, size)
     );
+
+    CREATE TABLE IF NOT EXISTS orders (
+      id SERIAL PRIMARY KEY,
+      order_number VARCHAR(20) UNIQUE NOT NULL,
+      status VARCHAR(20) NOT NULL DEFAULT 'pending',
+      customer_first_name VARCHAR(100) NOT NULL,
+      customer_last_name VARCHAR(100) NOT NULL,
+      customer_email VARCHAR(255) NOT NULL,
+      customer_phone VARCHAR(50),
+      shipping_address TEXT,
+      shipping_city VARCHAR(100),
+      shipping_state VARCHAR(100),
+      shipping_zip VARCHAR(20),
+      shipping_country VARCHAR(10) DEFAULT 'US',
+      subtotal DECIMAL(10,2) NOT NULL DEFAULT 0,
+      shipping_cost DECIMAL(10,2) NOT NULL DEFAULT 0,
+      total DECIMAL(10,2) NOT NULL DEFAULT 0,
+      items JSONB NOT NULL DEFAULT '[]',
+      notes TEXT,
+      approved_at TIMESTAMPTZ,
+      approved_by INTEGER REFERENCES admin_users(id),
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
   `);
 
   const existing = await pool.query("SELECT id FROM admin_users WHERE role = 'admin' LIMIT 1");

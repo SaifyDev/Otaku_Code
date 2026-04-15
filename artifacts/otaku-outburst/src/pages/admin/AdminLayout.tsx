@@ -5,6 +5,7 @@ type NavItem = { href: string; label: string; icon: string; adminOnly?: boolean 
 
 const NAV: NavItem[] = [
   { href: "/admin/dashboard", label: "Dashboard", icon: "📊" },
+  { href: "/admin/orders", label: "Orders", icon: "🛍️" },
   { href: "/admin/products", label: "Products", icon: "👕" },
   { href: "/admin/inventory", label: "Inventory", icon: "📦" },
   { href: "/admin/users", label: "Users", icon: "👥", adminOnly: true },

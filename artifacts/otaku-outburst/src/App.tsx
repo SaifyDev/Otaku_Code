@@ -13,6 +13,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminProducts from "@/pages/admin/AdminProducts";
 import AdminInventory from "@/pages/admin/AdminInventory";
+import AdminOrders from "@/pages/admin/AdminOrders";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -51,6 +52,7 @@ function Router() {
       <Route path="/admin/users">{() => <AdminRoute component={AdminUsers} />}</Route>
       <Route path="/admin/products">{() => <AdminRoute component={AdminProducts} />}</Route>
       <Route path="/admin/inventory">{() => <AdminRoute component={AdminInventory} />}</Route>
+      <Route path="/admin/orders">{() => <AdminRoute component={AdminOrders} />}</Route>
       <Route path="/admin">{() => <Redirect to="/admin/dashboard" />}</Route>
 
       <Route component={NotFound} />

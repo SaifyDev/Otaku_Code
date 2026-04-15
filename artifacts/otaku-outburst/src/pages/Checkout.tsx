@@ -50,6 +50,8 @@ export default function Checkout() {
   const { items, subtotal, clearCart } = useCart();
   const [, setLocation] = useLocation();
   const [step, setStep] = useState<Step>("shipping");
+  const [placingOrder, setPlacingOrder] = useState(false);
+  const [orderError, setOrderError] = useState("");
 
   const [shipping, setShipping] = useState({
     firstName: "", lastName: "", email: "", phone: "",
@@ -72,9 +74,49 @@ export default function Checkout() {
     setStep("review");
   }
 
-  function handlePlaceOrder() {
-    clearCart();
-    setLocation("/order-success");
+  async function handlePlaceOrder() {
+    setOrderError("");
+    setPlacingOrder(true);
+    try {
+      const payload = {
+        firstName: shipping.firstName,
+        lastName: shipping.lastName,
+        email: shipping.email,
+        phone: shipping.phone || undefined,
+        address: shipping.address,
+        city: shipping.city,
+        state: shipping.state,
+        zip: shipping.zip,
+        country: shipping.country,
+        items: items.map((i) => ({
+          productId: i.product.id,
+          name: i.product.name,
+          size: i.size,
+          qty: i.qty,
+          price: i.product.price,
+          img: i.product.img,
+        })),
+        subtotal,
+        shippingCost,
+        total,
+      };
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ error: "Failed to place order" }));
+        throw new Error((err as { error?: string }).error ?? "Failed to place order");
+      }
+      const data = await res.json() as { order: { order_number: string } };
+      clearCart();
+      setLocation(`/order-success?order=${encodeURIComponent(data.order.order_number)}`);
+    } catch (err) {
+      setOrderError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setPlacingOrder(false);
+    }
   }
 
   if (items.length === 0) {
@@ -332,12 +374,18 @@ export default function Checkout() {
                   </div>
                 </div>
 
+                {orderError && (
+                  <div className="text-accent text-sm bg-accent/10 border border-accent/20 rounded-xl p-3 text-center">
+                    ⚡ {orderError}
+                  </div>
+                )}
                 <button
                   onClick={handlePlaceOrder}
+                  disabled={placingOrder}
                   data-testid="button-place-order"
-                  className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold text-base hover:opacity-90 transition-opacity animate-glow-pulse"
+                  className="w-full py-4 rounded-xl bg-primary text-primary-foreground font-bold text-base hover:opacity-90 transition-opacity animate-glow-pulse disabled:opacity-60"
                 >
-                  🌀 Place Order · ${total.toFixed(2)}
+                  {placingOrder ? "Placing Order…" : `🌀 Place Order · $${total.toFixed(2)}`}
                 </button>
                 <p className="text-xs text-muted-foreground text-center">
                   By placing your order you agree to our Terms of Service and Privacy Policy.

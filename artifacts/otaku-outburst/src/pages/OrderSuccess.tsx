@@ -1,20 +1,22 @@
-import { Link } from "wouter";
+import { Link, useSearch } from "wouter";
 import { Layout } from "@/components/Layout";
 
 export default function OrderSuccess() {
-  const orderNumber = `OO-${Math.floor(10000 + Math.random() * 90000)}`;
+  const search = useSearch();
+  const params = new URLSearchParams(search);
+  const orderNumber = params.get("order") ?? `OO-${Math.floor(10000 + Math.random() * 90000)}`;
 
   return (
     <Layout>
       <div className="max-w-xl mx-auto px-6 py-24 text-center">
-        {/* Animated success */}
         <div className="text-8xl mb-6 animate-bounce-gentle">🎉</div>
 
         <h1 className="font-display text-6xl text-foreground mb-3">
           Order <span className="neon-cyan glow-cyan">Confirmed!</span>
         </h1>
         <p className="text-muted-foreground mb-2">
-          Your power level just increased. Order <span className="font-mono text-foreground">{orderNumber}</span> is on its way.
+          Your power level just increased. Order{" "}
+          <span className="font-mono text-foreground font-bold">{orderNumber}</span> is on its way.
         </p>
         <p className="text-sm text-muted-foreground mb-10">
           You'll receive a confirmation email shortly. Ships in 3–5 business days.
@@ -26,7 +28,8 @@ export default function OrderSuccess() {
           <div className="space-y-4">
             {[
               { icon: "📧", title: "Confirmation email", desc: "You'll hear from us within a few minutes." },
-              { icon: "📦", title: "Packing your order", desc: "Our team preps your drop with care." },
+              { icon: "✅", title: "Order review", desc: "Our team reviews and approves your order." },
+              { icon: "📦", title: "Packing your order", desc: "We prep your drop with care." },
               { icon: "🚚", title: "Ships in 3–5 days", desc: "Tracking info will be emailed to you." },
               { icon: "✨", title: "Unbox and equip", desc: "Power level: maximum." },
             ].map(({ icon, title, desc }) => (

@@ -37,6 +37,37 @@ export type InventoryItem = {
   product_category?: string; product_img?: string;
 };
 
+export type Order = {
+  id: number;
+  order_number: string;
+  status: "pending" | "approved" | "processing" | "shipped" | "delivered" | "cancelled";
+  customer_first_name: string;
+  customer_last_name: string;
+  customer_email: string;
+  customer_phone?: string;
+  shipping_address?: string;
+  shipping_city?: string;
+  shipping_state?: string;
+  shipping_zip?: string;
+  shipping_country?: string;
+  subtotal: number;
+  shipping_cost: number;
+  total: number;
+  items: Array<{ productId: number; name: string; size: string; qty: number; price: number; img?: string }>;
+  notes?: string;
+  approved_at?: string;
+  approved_by?: number;
+  approved_by_username?: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type OrderStats = {
+  pending: string; approved: string; processing: string;
+  shipped: string; delivered: string; cancelled: string;
+  total: string; revenue: string;
+};
+
 export const adminApi = {
   async login(username: string, password: string) {
     const res = await fetch(`${BASE}/auth/login`, {
@@ -131,5 +162,34 @@ export const adminApi = {
       method: "POST", headers: authHeaders(), body: JSON.stringify({ sizes, qty }),
     });
     return handleResponse<{ inventory: InventoryItem[]; message: string }>(res);
+  },
+
+  async getOrders(params?: { status?: string; search?: string; page?: number }): Promise<{ orders: Order[]; pagination: { total: number; page: number; pages: number; limit: number } }> {
+    const q = new URLSearchParams();
+    if (params?.status) q.set("status", params.status);
+    if (params?.search) q.set("search", params.search);
+    if (params?.page) q.set("page", String(params.page));
+    const res = await fetch(`${BASE}/orders?${q}`, { headers: authHeaders() });
+    return handleResponse(res);
+  },
+
+  async getOrderStats(): Promise<OrderStats> {
+    const res = await fetch(`${BASE}/orders/stats`, { headers: authHeaders() });
+    const data = await handleResponse<{ stats: OrderStats }>(res);
+    return data.stats;
+  },
+
+  async getOrder(id: number): Promise<Order> {
+    const res = await fetch(`${BASE}/orders/${id}`, { headers: authHeaders() });
+    const data = await handleResponse<{ order: Order }>(res);
+    return data.order;
+  },
+
+  async updateOrderStatus(id: number, status: string, notes?: string): Promise<Order> {
+    const res = await fetch(`${BASE}/orders/${id}/status`, {
+      method: "PUT", headers: authHeaders(), body: JSON.stringify({ status, notes }),
+    });
+    const data = await handleResponse<{ order: Order }>(res);
+    return data.order;
   },
 };
